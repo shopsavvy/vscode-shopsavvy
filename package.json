@@ -1,0 +1,79 @@
+{
+  "name": "vscode-shopsavvy",
+  "displayName": "ShopSavvy",
+  "description": "Product price comparison and ASIN detection for VS Code. Search products, check prices, and see price tooltips on hover.",
+  "version": "1.0.0",
+  "publisher": "shopsavvy",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/shopsavvy/vscode-shopsavvy"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "shopsavvy.searchProducts",
+        "title": "ShopSavvy: Search Products"
+      },
+      {
+        "command": "shopsavvy.checkPrice",
+        "title": "ShopSavvy: Check Price"
+      },
+      {
+        "command": "shopsavvy.setApiKey",
+        "title": "ShopSavvy: Set API Key"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "shopsavvy",
+          "title": "ShopSavvy",
+          "icon": "$(tag)"
+        }
+      ]
+    },
+    "views": {
+      "shopsavvy": [
+        {
+          "id": "shopsavvy.recentSearches",
+          "name": "Recent Searches"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "ShopSavvy",
+      "properties": {
+        "shopsavvy.enableHoverProvider": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show price tooltips when hovering over ASINs (B0...) in code"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "build": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.4.0"
+  },
+  "dependencies": {
+    "@shopsavvy/sdk": "^1.1.0"
+  }
+}
